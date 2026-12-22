@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+
+# generated thesis images (see README)
+output/
+
+# data and results live next to the code but are not part of the repo
+*/data/*
+!*/data/crops/
+*/data/crops/*
+!*/data/crops/crops.toml
+figures/
+renders/
+*.zarr/
+*.png
+*.jpg
+*.tif
+*.tiff
+*.csv
+*.parquet
+*.pkl.gz
+*.npy
+*.npz
+*.h5
+*.clf
+*.ilp
+*.zip
+*.xlsx
+*.pptx
+# image data (see README): OME-Zarr plates and raw acquisitions
+/fractal/
+/raw/

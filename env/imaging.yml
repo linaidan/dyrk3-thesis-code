@@ -1,0 +1,21 @@
+# Package versions used for the imaging analysis.
+name: imaging-analysis
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - pandas==2.3.3
+      - matplotlib==3.11.1
+      - scipy==1.17.1
+      - pillow==12.3.0
+      - zarr==3.1.6
+      - anndata==0.12.19
+      - scikit-image==0.26.0
+      - tifffile==2026.3.3
+      - pyarrow==25.0.1
+      - dask==2026.7.1
+      - scikit-learn==1.9.0               # apply_classifiers.py
+      - napari-feature-classifier==0.4.3  # apply_classifiers.py, to load the .clf files
+      - napari==0.8.0   # only crop-pipeline/napari_view.py (contrast set by eye)

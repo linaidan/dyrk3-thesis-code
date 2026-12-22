@@ -1,0 +1,26 @@
+# Crop pipeline settings for this plate. Scripts: crop-pipeline/
+# zarr: taken from scripts/config.py (ZARR).
+
+match_on = ["G3BP1", "SON"]
+
+[export]
+field_um = "80x64"
+skip_channels = ["SUCCS"]
+
+[[block]]
+name = "speckle"
+arm = "SON"
+columns = [["construct", "construct"], ["SON", "SON"], ["pSR", "pSR"]]
+merge = ["construct", "SON"]
+merge_on = ["none"]
+merge_after = "SON"
+
+[[block]]
+name = "granule"
+arm = "G3BP1"
+columns = [["construct", "construct"], ["G3BP1", "G3BP1"]]
+merge = ["construct", "G3BP1"]
+merge_on = ["none"]
+merge_after = "G3BP1"
+
+[zoom]

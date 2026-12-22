@@ -1,0 +1,38 @@
+# Crop pipeline settings for this plate. Scripts: crop-pipeline/
+# zarr: taken from scripts/config.py (ZARR) unless set here.
+
+match_on = ["G3BP1", "SON"]          # stain to locate screenshots on
+cache_dir = "data/slide_crop_cache"  # level-2 planes already fetched for the slide crops
+
+# The SON wells (cols 09/10) read their IMAGE channels from the 588
+# re-conversion: in 580 illumination correction floored far-red and wiped pSR.
+# Labels fall back to 580 where 588 lacks them (son_seg_ilastik).
+[[zarr_override]]
+zarr = "${FRACTAL_ROOT}/588_20261008_hela_speckles_col_9_10/1888_20261008_hela_nuclear_speckles/AssayPlate_Greiner_CELLSTAR655090.zarr"
+wells = ["B09", "C09", "D09", "E09", "F09", "B10", "C10", "D10", "E10", "F10"]
+
+[export]
+field_um = "80x64"
+skip_channels = ["SUCCS"]            # whole-protein stain, not shown
+
+# One block per figure. rows = conditions (CONDITION_ORDER from config.py).
+[[block]]
+name = "granule"
+arm = "G3BP1"                        # plate map `experiment` column
+columns = [["construct", "construct"], ["G3BP1", "G3BP1"]]
+halves = [["As", "arsenite"], ["As+GSK", "arsenite + GSK"]]
+merge = ["construct", "G3BP1"]
+merge_on = ["As", "As+GSK"]
+merge_after = "G3BP1"
+
+[[block]]
+name = "speckle"
+arm = "SON"
+columns = [["construct", "construct"], ["SON", "SON"], ["pSR", "pSR"]]
+halves = [["none", "− GSK"], ["GSK", "+ GSK"]]
+merge = ["construct", "SON"]
+merge_on = ["GSK"]
+merge_after = "SON"
+
+# Show a field at a tighter crop: field = [x0, y0, frac] of the exported tile.
+[zoom]

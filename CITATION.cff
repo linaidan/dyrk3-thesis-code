@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "DYRK3 imaging analysis: image-analysis pipeline from a master's thesis project"
+authors:
+  - family-names: Lin
+    given-names: Aidan
+    affiliation: "Department of Molecular Life Sciences, University of Zurich"
+version: "1.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/linaidan/dyrk3-thesis-code"
+keywords:
+  - DYRK3
+  - biomolecular condensates
+  - nuclear speckles
+  - stress granules
+  - high-content imaging
+  - image analysis

@@ -1,0 +1,16 @@
+# Crop pipeline settings for this plate. Scripts: crop-pipeline/
+# zarr: taken from scripts/config.py (ZARR).
+match_on = ["SON"]
+
+[export]
+field_um = "80x64"
+
+[[block]]
+name = "speckle"
+arm = "all"                          # no `experiment` column in this plate map
+columns = [["construct", "construct"], ["SON", "SON"], ["pSR", "pSR"]]
+merge = ["construct", "SON"]
+merge_on = ["none"]
+merge_after = "SON"
+
+[zoom]
